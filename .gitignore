@@ -1,0 +1,15 @@
+# Éditeurs et fichiers locaux
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.class
+target/
+build/
+experiences/brut/
+!experiences/mesures.csv
