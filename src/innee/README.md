@@ -2,7 +2,39 @@
 
 La **réponse innée** est la première ligne de défense du modèle. Tu t’occupes des macrophages, des signaux chimiques et de l’effet de l’inflammation sur les cellules saines. Ton objectif est de montrer qu’un groupe peut se concentrer autour du danger sans que personne ne lui indique où aller.
 
-## À faire maintenant sur papier
+## Démarrer dans Visual Studio Code
+
+**Python** exécute la simulation. **Visual Studio Code** permet de modifier et de lancer les fichiers. **GitHub** héberge les versions partagées. Cette première partie utilise uniquement la bibliothèque standard de Python. Les autres membres pourront décider avec toi si vous souhaitez introduire Mesa pour le moteur commun.
+
+1. Installer [Python 3](https://www.python.org/downloads/), [Visual Studio Code](https://code.visualstudio.com/) et l’[extension Python de Microsoft](https://marketplace.visualstudio.com/items?itemName=ms-python.python). Le prototype a été testé avec Python 3.12.
+2. Récupérer la branche `mina/innee`. Pour commencer sans Git, prendre l’archive de **cette branche**, la décompresser, puis ouvrir le dossier qui contient `demo_mina.py` avec **Fichier → Ouvrir le dossier**. Pour travailler à plusieurs, préférer la méthode Git ci-dessous.
+3. Dans la palette de commandes de VS Code (`Ctrl+Maj+P` ou `Cmd+Maj+P`), choisir **Python: Select Interpreter**, puis Python 3.
+4. Ouvrir [demo_mina.py](../../demo_mina.py) à la racine du projet. Cliquer sur **▶ Run Python File** en haut à droite. Les deux grilles apparaissent dans le terminal. [Guide Microsoft](https://code.visualstudio.com/docs/python/python-tutorial)
+
+<details>
+<summary>Avec Git, comment récupérer le projet et la bonne branche ?</summary>
+
+Dans un terminal, pour une première installation avec [Git](https://git-scm.com/downloads), depuis le dossier qui accueillera le projet, exécuter les commandes suivantes.
+
+```bash
+git clone --branch mina/innee https://github.com/MinaaKarimiaan/ia-systemes-complexes-immunite.git
+cd ia-systemes-complexes-immunite
+```
+
+Si le dépôt est **déjà cloné**, ouvrir le dossier existant, enregistrer les changements en cours et utiliser plutôt ces commandes.
+
+```bash
+git status
+git fetch origin
+git switch mina/innee
+git pull --ff-only origin mina/innee
+```
+
+Vérifier que `git branch --show-current` affiche `mina/innee`. Dans VS Code, ouvrir le dossier du projet. Les commandes ci-dessous s’exécutent à la racine, là où se trouve `demo_mina.py`.
+
+</details>
+
+## Exercice 1 · Prédire le prochain déplacement
 
 1. Lis la [fiche de lecture sur Bayani et ses collègues](../../docs/lectures.md). Repère ce qu’est la chimiotaxie, c’est-à-dire un déplacement guidé par un signal chimique.
 2. Dessine la grille ci-dessous. Les nombres sont des forces de signal fictives. M représente un macrophage placé sur une case de niveau 2. On autorise uniquement les déplacements en haut, en bas, à gauche ou à droite.
@@ -16,7 +48,53 @@ La **réponse innée** est la première ligne de défense du modèle. Tu t’occ
 
 **Dans un tour guidé**, le macrophage avance à droite. Le signal 5 est le plus élevé parmi les quatre voisins et dépasse le niveau 2 de départ. Le macrophage ne voit pas le reste du tissu. Si tous les niveaux sont nuls, il patrouille au hasard. Si plusieurs voisins meilleurs sont à égalité, il choisit au hasard entre eux.
 
-## Ce que tu développeras pour le premier prototype
+### Comment Python lit ta grille
+
+Les cases sont repérées par un couple `(ligne, colonne)`. Python compte à partir de zéro. Dans une grille de trois lignes, les indices sont 0, 1 et 2.
+
+- `agent = Macrophage((1, 1))` crée un agent au centre. `Macrophage` est la classe qui définit son comportement. `agent` est l’exemplaire utilisé dans cet exercice.
+- `agent.se_deplacer(signaux, hasard, PROBA_GUIDAGE)` change sa position. Dans la [classe Macrophage](macrophage.py), `self.position` désigne la position de l’agent qui exécute la méthode. Il reçoit uniquement le champ de signaux et les paramètres de décision.
+- `agent.phagocyter(particules, debris)` lui permet ensuite de retirer au plus un objet sur sa case. Il donne la priorité à une particule libre. La méthode renvoie `None` si la case est vide.
+
+### Tes trois essais
+
+Change un seul réglage à la fois dans `demo_mina.py`. Enregistre le fichier et relance-le à chaque essai.
+
+| Réglage | Décision | Particules restantes |
+|---|---|---|
+| `SIGNAL_BAS = 3` | Départ (1, 1), arrivée (1, 2), à droite | 0 |
+| `SIGNAL_BAS = 7` | Départ (1, 1), arrivée (2, 1), en bas | 1 |
+| `SIGNAL_BAS = 5` | Égalité entre la droite et le bas. Le tirage choisit une des deux cases. | 0 ou 1 selon le tirage |
+
+Dans les trois essais, la particule commence sur la case de droite. **Le macrophage se dirige vers un signal, qui peut l’éloigner d’une cible.** Retirer la particule libre laisse intacte la cellule tissulaire, qui sera gérée par le module de Ziyang.
+
+Pour observer la patrouille, remets `SIGNAL_BAS = 3`, puis passe `PROBA_GUIDAGE` à `0.0`. La graine dans `Random(42)` permet de reproduire les tirages. Pour essayer une autre suite, change 42. Dans ce prototype, un agent guidé reste sur place si son niveau est positif et qu’aucun voisin ne le dépasse. Sur un voisinage entièrement à zéro il patrouille.
+
+**Astuce de débogage** — dans `demo_mina.py`, clique dans la marge à gauche de `agent.se_deplacer(...)` pour placer un point d’arrêt. Lance le débogage avec F5 et choisis le fichier Python courant. Observe `agent.position` dans les variables, puis appuie sur F10 pour exécuter la ligne et voir la nouvelle position.
+
+## Exercice 2 · Regarder le signal se répartir
+
+Ouvre [signaux.py](signaux.py) et lance-le avec le même bouton ▶. Une seule alerte de 10 unités fictives est émise au centre de la grille. À chaque tour, 40 % du signal est réparti dans les quatre directions, puis 10 % du signal total disparaît. Ces valeurs illustrent la règle. Elles ne constituent pas des paramètres biologiques.
+
+Au premier tour, le centre conserve 6 unités avant dissipation. Les quatre voisins reçoivent chacun 1 unité. Après dissipation, il reste 5,4 au centre et 0,9 par voisin. La somme passe ensuite de 9 à 8,1 puis 7,29. Pour vérifier le rôle de la dissipation, remplace la ligne `carte = actualiser_signal(carte, sources)` par `carte = actualiser_signal(carte, sources, dissipation=0)`. La somme reste à 10.
+
+## Vérifier le code
+
+| Action | Windows | macOS ou Linux |
+|---|---|---|
+| Déplacement | `python demo_mina.py` | `python3 demo_mina.py` |
+| Diffusion | `python src/innee/signaux.py` | `python3 src/innee/signaux.py` |
+| Tests | `python -m unittest discover -s tests -v` | `python3 -m unittest discover -s tests -v` |
+
+Les [tests](../../tests/test_innee.py) vérifient entre autres les bords, les égalités, la diffusion et le retrait unique d’un objet.
+
+## Pour intégrer le prototype
+
+Le moteur commun devra transmettre la grille des signaux du tour, les émissions par case, les objets disponibles et le générateur aléatoire. La fonction `actualiser_signal` renvoie une nouvelle grille. Le moteur doit l’appeler une fois par tour pour tous les agents. Les coordonnées sont toujours dans l’ordre `(ligne, colonne)`.
+
+Dans l’exercice, les listes de positions sont modifiées directement et peuvent contenir plusieurs objets par case. En équipe, il faudra décider avec Ziyang et Sakina comment arbitrer les retraits concurrents. Le seuil des dommages, le nombre de tours d’exposition et la comparaison statistique A/C restent à définir et à implémenter.
+
+### Feuille de route
 
 | Étape | Ce que tu fais | Comment vérifier |
 |---|---|---|

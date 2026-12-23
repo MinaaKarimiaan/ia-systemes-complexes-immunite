@@ -7,6 +7,12 @@
 
 Sur une grille représentant un tissu, une cellule infectée donne l’alerte. Des macrophages suivent le signal. Une réponse ciblée se déclenche ensuite et peut laisser une mémoire. Chaque agent applique une règle locale. Le confinement du foyer et la vitesse de retour à l’équilibre se mesurent à l’échelle de la grille.
 
+## Essayer la partie de Mina
+
+Sur la branche `mina/innee`, ouvrir [demo_mina.py](demo_mina.py) dans VS Code et choisir **Run Python File**. Depuis le terminal, lancer `python demo_mina.py` sous Windows ou `python3 demo_mina.py` sous macOS ou Linux. Le prototype fonctionne avec la bibliothèque standard de Python.
+
+**Premier défi** — passer `SIGNAL_BAS` de 3 à 7 et prédire la prochaine case de l’agent. Le [parcours de prise en main](src/innee/README.md) explique le résultat et le deuxième exercice sur les signaux. Le moteur commun et les campagnes A, B et C restent à intégrer.
+
 ## Pour la première réunion
 
 1. Lire le [guide illustré](docs/guide.pdf) et se répartir les [articles](docs/lectures.md). Chacun rapporte une idée de règle et une limite.
