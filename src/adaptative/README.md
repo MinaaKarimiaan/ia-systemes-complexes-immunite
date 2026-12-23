@@ -1,8 +1,8 @@
 # Sakina · Réponse adaptative et scénario B
 
-**Avant validation** — lire Folcik et ses collègues, dessiner le trajet de l’alerte et expliquer comment isoler l’effet de la mémoire.
+**Pour la première réunion** — lire Folcik et ses collègues, dessiner le trajet de l’alerte et expliquer comment isoler l’effet de la mémoire.
 
-**Après validation**
+**Premier prototype**
 
 - Une cellule dendritique repère localement un antigène fictif et porte son identifiant. Après les rencontres prévues et un délai, une présentation déclenche la réponse correspondante.
 - Un lymphocyte T CD8+ agit sur une cellule infectée reconnue. Les lymphocytes B devenus plasmocytes produisent des anticorps, représentés par un champ qui neutralise les particules correspondantes.

@@ -1,36 +1,32 @@
-# Scénario à faire valider
+# Démarrage du projet
 
-**Statut — proposition de l’équipe, en attente de l’avis de l’enseignante.**
+**Sujet validé par l’enseignante** — simulation multi-agents de la réponse immunitaire.
 
-## Message à adapter après la mise en commun des lectures
+Comment des agents qui ne perçoivent que leur voisinage parviennent-ils à contenir une infection ? Comment mesurer l’effet d’une deuxième exposition sur la protection du tissu ?
 
-**Objet — Validation du scénario de simulation multi-agents · IA et systèmes complexes**
+## Première réunion proposée · 20 minutes
 
-Bonjour Madame,
+| Temps | Décision du groupe | Résultat concret |
+|---|---|---|
+| 0 à 6 min | Chacun présente une idée et une limite tirées de sa lecture. | Trois notes dans la [fiche de lecture](lectures.md). |
+| 6 à 12 min | Jouer ensemble le tour décrit ci-dessous. | Un état de départ et un état d’arrivée attendus. |
+| 12 à 17 min | Choisir le langage, le format de la grille, l’ordre des actions et la définition d’une réussite. | Compléter le [modèle commun](modele.md). |
+| 17 à 20 min | Confirmer les rôles et fixer la prochaine mise en commun. | Chacun sait quel résultat apporter. |
 
-Nous souhaitons étudier comment des cellules immunitaires qui n’ont accès qu’à des informations locales peuvent contenir une infection et limiter les dommages au tissu.
+## Un premier tour sur neuf cases
 
-Sur une grille 2D, nous représenterons des cellules tissulaires et un virus fictif. Les cellules infectées émettront un signal diffusible. Les macrophages pourront le suivre et éliminer des particules ou des débris. Des cellules dendritiques transmettront une alerte aux lymphocytes T et B. Une mémoire simplifiée pourra persister après la première exposition.
+1. **Ziyang** dessine la grille de la [fiche de Mina](../src/innee/README.md). Il place une cellule infectée et une particule libre sur la case de droite, au signal 5.
+2. **Mina** place un macrophage au centre. Pour cet exemple, les signaux restent fixes et le déplacement est guidé. Le macrophage va vers la droite et retire la particule libre.
+3. **Sakina** indique ce qu’une cellule dendritique présente sur la case peut reconnaître et note l’alerte. La réponse ciblée reste en attente pendant le délai prévu.
 
-Nous proposons de comparer une première infection, une seconde exposition au même virus après résolution et une situation où les macrophages suivent moins bien les signaux. Nous observerons l’étendue du foyer, le temps de résolution, les pertes de cellules saines et la proportion de réussites sur plusieurs exécutions. Pour isoler l’effet de la mémoire, nous comparerons la réinfection avec et sans mémoire à partir du même état du tissu.
+Dans cet exemple, la cellule infectée reste présente à la fin du tour. Le retrait de la particule libre ne suffit donc pas à conclure à la guérison.
 
-Ce scénario et ces trois variantes vous conviennent-ils ? Pouvons-nous simplifier le ganglion en un délai d’activation et représenter les anticorps par un champ local ?
+## Choix de l’équipe
 
-Merci d’avance pour votre retour.
+- [x] Sujet validé par l’enseignante.
+- [ ] Mettre en commun les lectures et fixer les règles locales.
+- [ ] Confirmer les choix de modélisation et les critères de réussite.
+- [ ] Construire le premier tour commun et le tester.
+- [ ] Organiser les campagnes A, B et C sur plusieurs graines.
 
-Bien cordialement,<br>
-Mina, Ziyang et Sakina
-
----
-
-## Décision de l’équipe
-
-- [ ] Chaque membre a présenté une source, une règle possible et une limite.
-- [ ] Le groupe a choisi le périmètre et relu le message.
-- [ ] Le groupe a demandé la validation.
-- [ ] L’enseignante a donné son accord et les modifications demandées ont été intégrées.
-
-**Date et réponse reçue** — à renseigner.<br>
-**Version du scénario retenue** — à renseigner.
-
-Le support de cours, pages 2 à 5, demande une tâche distribuée, un modèle, une simulation, une évaluation, une recherche bibliographique et la validation du scénario. La grille, le virus fictif, les trois variantes et les simplifications ci-dessus sont proposés par le groupe.
+Les valeurs numériques du dessin servent à vérifier le raisonnement. Les paramètres des campagnes et les choix techniques restent à décider ensemble.

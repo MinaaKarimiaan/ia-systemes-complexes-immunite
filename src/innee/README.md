@@ -16,7 +16,7 @@ La **réponse innée** est la première ligne de défense du modèle. Tu t’occ
 
 **Dans un tour guidé**, le macrophage avance à droite. Le signal 5 est le plus élevé parmi les quatre voisins et dépasse le niveau 2 de départ. Le macrophage ne voit pas le reste du tissu. Si tous les niveaux sont nuls, il patrouille au hasard. Si plusieurs voisins meilleurs sont à égalité, il choisit au hasard entre eux.
 
-## Ce que tu réaliseras après validation
+## Ce que tu développeras pour le premier prototype
 
 | Étape | Ce que tu fais | Comment vérifier |
 |---|---|---|

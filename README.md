@@ -1,7 +1,7 @@
 # Simulation multi-agents de la réponse immunitaire
 
 **IA et systèmes complexes · 2026/2027 · Mina, Ziyang et Sakina**<br>
-**Étape actuelle — revue de littérature et validation du scénario.** Le simulateur reste à développer après accord de l’enseignante.
+**Sujet validé par l’enseignante.** La prochaine étape consiste à mettre en commun les lectures et à préparer un premier tour de simulation.
 
 > Comment des cellules qui ne perçoivent que leur voisinage peuvent-elles contenir une infection tout en préservant le tissu ? Que change la mémoire lors d’une seconde exposition ?
 
@@ -10,8 +10,8 @@ Sur une grille représentant un tissu, une cellule infectée donne l’alerte. D
 ## Pour la première réunion
 
 1. Lire le [guide illustré](docs/guide.pdf) et se répartir les [articles](docs/lectures.md). Chacun rapporte une idée de règle et une limite.
-2. Relire la [proposition pour l’enseignante](docs/validation.md). Décider ensemble des simplifications. Demander son accord et consigner sa réponse.
-3. Après validation, fixer les échanges entre les trois modules et les critères de réussite. Construire un premier exemple en commun, puis comparer les scénarios sur plusieurs graines aléatoires.
+2. Utiliser la [fiche de démarrage](docs/validation.md) pour jouer un tour sur papier et choisir les simplifications.
+3. Fixer les échanges entre les trois modules et les critères de réussite. Construire un premier exemple en commun, puis comparer les scénarios sur plusieurs graines aléatoires.
 
 | Responsable | Module | Expérience à présenter |
 | --- | --- | --- |
@@ -29,4 +29,4 @@ Chaque personne prépare ses tests, une figure, une interprétation et cinq minu
 - [Plan des 15 minutes](presentation/README.md)
 - [Travailler sur GitHub](CONTRIBUTING.md)
 
-Le support de cours indique les éléments du modèle à décrire, la simulation, l’évaluation du comportement émergent et la présentation. Le choix du thème, les règles précises, les mesures et la répartition restent nos propositions. Nous travaillons sur un modèle pédagogique abstrait, sans prétention de prédiction médicale.
+Le support de cours indique les éléments du modèle à décrire, la simulation, l’évaluation du comportement émergent et la présentation. Le thème est validé. Les règles précises, les mesures et la répartition restent des choix d’équipe. Nous travaillons sur un modèle pédagogique abstrait, sans prétention de prédiction médicale.

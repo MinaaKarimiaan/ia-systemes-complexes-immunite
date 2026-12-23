@@ -34,7 +34,7 @@ Ce travail représente les interactions de cellules, antigènes et anticorps au 
 
 ## Conclusion provisoire
 
-Nous proposons de conserver les comportements nécessaires aux questions du groupe. L’espace sert à observer le confinement. Le signal local explique comment des cellules se regroupent. L’identité de l’antigène et la mémoire permettent une comparaison contrôlée. Les scénarios et les seuils du projet restent à valider. Aucun de ces articles ne fournit de résultats pour notre simulation.
+Nous proposons de conserver les comportements nécessaires aux questions du groupe. L’espace sert à observer le confinement. Le signal local explique comment des cellules se regroupent. L’identité de l’antigène et la mémoire permettent une comparaison contrôlée. Le groupe choisira les seuils de mesure avant de lancer les essais. Aucun de ces articles ne fournit de résultats pour notre simulation.
 
 | Lecture | Règle retenue après discussion | Limite à présenter | Page ou figure à citer |
 |---|---|---|---|

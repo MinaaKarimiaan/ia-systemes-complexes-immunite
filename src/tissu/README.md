@@ -1,8 +1,8 @@
 # Ziyang · Grille, infection et scénario A
 
-**Avant validation** — lire la revue de Shinde et Kurhekar, dessiner la grille et proposer les états d’une cellule. Préparer un exemple de passage d’un tour au suivant.
+**Pour la première réunion** — lire la revue de Shinde et Kurhekar, dessiner la grille et proposer les états d’une cellule. Préparer un exemple de passage d’un tour au suivant.
 
-**Après validation**
+**Premier prototype**
 
 - Représenter les cellules fixes, les particules libres mobiles, les ressources et les débris. Distinguer une cellule saine, une cellule infectée et une cellule détruite.
 - Décrire le contact par une case commune. Dans le modèle viral simplifié, la cellule infectée peut produire des particules si les ressources le permettent. Une particule libre ne se multiplie pas seule.

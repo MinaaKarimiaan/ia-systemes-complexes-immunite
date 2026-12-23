@@ -1,6 +1,6 @@
 # Modèle proposé pour la réunion
 
-Le modèle se limite à un tissu abstrait et à des unités arbitraires. Le groupe décide des valeurs après la discussion bibliographique et fait valider le scénario avant l’implémentation.
+Le modèle se limite à un tissu abstrait et à des unités arbitraires. Le sujet est validé. Le groupe choisit les valeurs des paramètres à partir des lectures et des essais pilotes.
 
 ## Qui connaît quoi ?
 
