@@ -10,7 +10,9 @@ La branche `main` contient la version relue. Chacun travaille sur sa branche. Le
 | Ziyang | `ziyang/tissu` | `src/tissu/` |
 | Sakina | `sakina/adaptative` | `src/adaptative/` |
 
-**Accès.** Après publication privée, vérifier les identifiants GitHub de Ziyang et Sakina avant de les inviter dans les paramètres du dépôt. Un contact GitHub n’a pas automatiquement accès à un nouveau dépôt privé. Tant que Sakina n’y a pas accès, elle peut annoter la fiche hors ligne. Ses contributions seront ensuite intégrées sous son nom avec son accord.
+**Ce dépôt est public.** Tout le monde peut le consulter et le cloner. Les personnes qui veulent contribuer sans accès en écriture peuvent proposer des changements depuis une copie personnelle (*fork*). Pour écrire directement sur les branches du groupe, Ziyang et Sakina doivent avoir accepté une invitation comme collaborateurs. Vérifier leurs identifiants avant de les inviter.
+
+Les fichiers, les tâches et les discussions sont publics. Garder les coordonnées personnelles, les identifiants de connexion et les documents de cours hors du dépôt.
 
 ## Depuis GitHub
 
