@@ -88,11 +88,19 @@ Au premier tour, le centre conserve 6 unités avant dissipation. Les quatre vois
 
 Les [tests](../../tests/test_innee.py) vérifient entre autres les bords, les égalités, la diffusion et le retrait unique d’un objet.
 
+## Exercice 3 · Compter les dégâts de l’inflammation
+
+Lance `python3 src/innee/inflammation.py` (ou `python src/innee/inflammation.py` sous Windows). Une cellule saine est perdue si le signal sur sa case atteint **5 unités de simulation ou plus pendant 3 tours consécutifs**. Ces valeurs servent au premier essai. L’équipe pourra ajuster les paramètres `seuil` et `tours_consecutifs` après les essais pilotes.
+
+Dans la démo, le signal passe par **5, 4, 5, 5, 5, 5**. Le 4 interrompt la première série. La cellule saine est donc comptée au tour 5, quand elle atteint trois tours consécutifs au seuil. Au tour 6, le total reste à une perte. La cellule voisine, déjà infectée, est exclue du calcul des pertes de cellules saines.
+
 ## Pour intégrer le prototype
 
 Le moteur commun devra transmettre la grille des signaux du tour, les émissions par case, les objets disponibles et le générateur aléatoire. La fonction `actualiser_signal` renvoie une nouvelle grille. Le moteur doit l’appeler une fois par tour pour tous les agents. Les coordonnées sont toujours dans l’ordre `(ligne, colonne)`.
 
-Dans l’exercice, les listes de positions sont modifiées directement et peuvent contenir plusieurs objets par case. En équipe, il faudra décider avec Ziyang et Sakina comment arbitrer les retraits concurrents. Le seuil des dommages, le nombre de tours d’exposition et la comparaison statistique A/C restent à définir et à implémenter.
+Dans l’exercice, les listes de positions sont modifiées directement et peuvent contenir plusieurs objets par case. En équipe, il faudra décider avec Ziyang et Sakina comment arbitrer les retraits concurrents.
+
+Pour les dommages, le moteur crée un objet `DegatsInflammation` pour chaque simulation. Une fois par tour, il appelle `avancer(signaux, cellules_saines)` avec le champ actualisé et les positions des cellules encore saines. La méthode renvoie les nouvelles pertes. Le moteur marque alors ces cellules comme détruites et peut exporter `total_pertes`. Le modèle actuel suppose une cellule par case et aucune régénération. La comparaison A/C reste à réaliser après l’intégration.
 
 ### Feuille de route
 
